@@ -69,23 +69,52 @@
             <legend>Yhteydenoton syy</legend>
             <label for="aihe">Aihe<span class="pakollinen"> *</span></label>
             <select name="aihe" id="aihe">
-                <option value="#">Valitse yhteydenoton syy</option>
+                <option value="#" selected disabled>Valitse yhteydenoton syy</option>
+
                 <optgroup label="Yhteistyö">
                 <option value="yhteistyo">Yhteistyö: palvelut</option>
                 <option value="yhteistyotuote">Yhteistyö: tuotteet</option>
                 </optgroup>
+
                 <optgroup label=Tuotteet>
                 <option value="tuotevinkit">Tuotevinkit</option>
                 <option value="tuotepalaute">Tuotepalaute</option>
                 </optgroup>
+
                 <optgroup label="Siivoustyö">
                 <option value="siivoustyotarjous">Siivoustyön tarjouspyyntö</option>
                 <option value="siivoustyontilaus">Siivoustyön tilaus</option>
                 </optgroup>
+
             </select>
             </fieldset>
+
+            <fieldset id="siivoustiedot">
+                <legend>Siivouskohteen tiedot</legend>
+
+                <p class="ohjeteksti">Osio tarkoitettu vain siivoustyön tarjouspyyntöjä ja tilauksia varten</p>
+
+                <div class="kentta">
+                    <label for="neliot">Siivouskohteen pinta-ala (m²)</label>
+                    <input type="number" id="neliot" name="neliot" min="1" max="1000" placeholder="esim. 80">
+                </div>
+
+                <div class="kentta">
+                    <label for="kohdetyyppi">Kohteen tyyppi</label>
+                    <select name="kohdetyyppi" id="kohdetyyppi">
+                        <option value="">Valitse kohteen tyyppi</option>
+                        <option value="kerrostalo">Kerrostaloasunto</option>
+                        <option value="rivitalo">Rivitaloasunto</option>
+                        <option value="omakotitalo">Omakotitalo</option>
+                        <option value="toimisto">Toimisto</option>
+                        <option value="liiketila">Liiketila</option>
+                        <option value="muu">Muu</option>
+                    </select>
+                </div>
+
+            </fieldset>
+
             <fieldset>
-           
             <legend>Viestikenttä</legend>
             <div class="kentta">
                 <label for="viesti">Kirjoita lisätietoja</label>
@@ -105,25 +134,140 @@
             </div>
         </fieldset>
 
-        <!-- <div class="kentta">
-                <label for="maara">Valitse neliöiden määrä</label>
-                <input type="number" id="maara" name="maara" min="1" max="10" required></label>
-            </div> 
-        -->
-            <div class="tappa">
-                <input type="checkbox" id="uutiskirje" name="uutiskirje" value="kylla">
-                <label for="uutiskirje">Haluan saada viikoittaiset siivousvinkit sähköpostitse</label>
-            </div>
-            <div class="tappa">
-                <input type="checkbox" id="ehdot" name="ehdot" value="hyvaksytty" required>
-                <label for="ehdot">Olen tutustunut ehtoihin *</label>
-            </div>
-            <div class="painikkeet">
-                <button type="submit">Lähetä</button>
-                <button type="reset" class="tyhjenna">Tyhjennä</button>
-            </div>
+        <div class="tappa">
+            <input type="checkbox" id="uutiskirje" name="uutiskirje" value="kylla">
+            <label for="uutiskirje">Haluan saada viikoittaiset siivousvinkit sähköpostitse</label>
+        </div>
+        <div class="tappa">
+            <input type="checkbox" id="ehdot" name="ehdot" value="hyvaksytty" required>
+            <label for="ehdot">Olen tutustunut ehtoihin *</label>
+        </div>
+        <div class="painikkeet">
+            <button type="submit">Lähetä</button>
+            <button type="reset" class="tyhjenna">Tyhjennä</button>
+        </div>
     </form>
     </section>
+
+    <section class="hinnasto">
+
+    <h2>Siivouspalveluiden hinnasto</h2>
+    <p>Kiiltomaa tarjoaa siivouspalveluita niin kotitalouksille kuin yrityksille ja taloyhtiöille.</p>
+
+    <!-- KOTITALOUDET -->
+    <h3>Kotitalouksille</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Palvelu</th>
+                <th>Hinta</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>
+                    Säännöllinen kotisiivous
+                </td>
+                <td>35 €/h</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Kertaluonteinen kotisiivous
+                </td>
+                <td>40 €/h</td>
+            </tr>
+
+            <tr>
+                <td>
+                    Perusteellinen siivous (Deep Clean)
+                </td>
+                <td>50 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Muutto- ja loppusiivous</td>
+                <td>50 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Ikkunanpesu</td>
+                <td>alk. 8 €/ikkuna</td>
+            </tr>
+
+            <tr>
+                <td>Uunin puhdistus</td>
+                <td>25 €/kerta</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- YRITYKSET JA TALOYHTIÖT -->
+    <h3>Yrityksille ja taloyhtiöille</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Palvelu</th>
+                <th>Hinta</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Toimistosiivous</td>
+                <td>35 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Ylläpitosiivous</td>
+                <td>35 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Perusteellinen tilasiivous</td>
+                <td>50 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Loppusiivous</td>
+                <td>50 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Taloyhtiöiden porrassiivous</td>
+                <td>35 €/h</td>
+            </tr>
+
+            <tr>
+                <td>Ikkunanpesu</td>
+                <td>alk. 8 €/ikkuna</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- HINNASTON LISÄTIEDOT -->
+    <div class="hinnastolisatiedot">
+
+        <p>
+            <strong>Yrityksille ja taloyhtiöille:</strong>
+            Säännöllisistä siivouspalveluista voidaan sopia
+            myös kiinteä kuukausihinta palvelun laajuuden
+            ja siivoustiheyden mukaan.
+        </p>
+
+        <p class="hinnastohuom">
+            Hinnat ovat suuntaa-antavia. Lopullinen hinta
+            määräytyy kohteen koon, kunnon ja työn laajuuden
+            mukaan. Pyydä tarjous yhteydenottolomakkeella.
+        </p>
+
+    </div>
+
+</section>
+    
     </main>
 
     <!--FOOTER-->
