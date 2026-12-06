@@ -31,7 +31,7 @@ html, body {
 }
 
 body {
-    background-color: #B9A590;
+    background-color: #E3D0C3;
     color: #36302A;
     display: flex;
     flex-direction: column;
@@ -84,143 +84,129 @@ header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    align-items: center;
     width: 100%;
     gap: 5px;
-    background-color: #B9A590;
+    background-color: #E3D0C3;
     padding: 15px 10px;
-    color: #F6F3EC;
+    color: #543E33;
 }
 
 /*NAVIGAATIO*/
 
-.navi-left {
-    justify-self: start;
-    display: flex;
-    gap: 5px;
-}
-
+.navi-left,
 .navi-right {
-    justify-self: end;
-    display: flex;
-    gap: 5px;
+    display: none;
 }
 
 nav a {
     text-decoration: none;
-    color: #F6F3EC;
+    color: #543E33;
     font-size: 1.3rem;
-    margin: 0px 10px;
+    margin: 0 10px;
 }
 
-nav a:hover, nav a:focus {
+nav a:hover,
+nav a:focus {
     text-decoration: underline;
-    color: #574C3F;
+    color: #231F20;
+    font-weight: 500;
 }
 
 nav a.active {
     font-weight: 500;
-    color: #574C3F;
+    color: #231F20;
 }
 
+/*LOGO*/
 
 .site-title {
     display: flex;
     align-items: baseline;
     justify-self: center;
+    grid-column: 2;
     text-decoration: none;
-    font-family: "Tenor sans", sans-serif;
-    font-size: 40px;
+    font-family: "Tenor Sans", sans-serif;
+    font-size: 2.8rem;
     font-weight: bold;
-    color: #F6F3EC;
-    margin: 0px 10px
+    color: #543E33;
+    margin: 0 10px;
 }
 
-/*mobiilivalikko piilossa suurella näytöllä*/
+/*HAMPURILAISVALIKKO*/
+
 .mobile-menu {
-    display:none;
+    display: block;
+    position: relative;
+    justify-self: end;
+    grid-column: 3;
 }
 
-/*MOBIILIN NAVIGAATIO*/
+.mobile-menu summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.3rem;
+    color: #543E33;
+}
 
-@media (max-width: 1000px) {
+.mobile-menu summary::-webkit-details-marker {
+    display: none;
+}
 
-    /*Tavallinen navigaatio piiloon*/
-    .navi-left,
-    .navi-right {
-        display: none;
-    }
+.mobile-menu summary::before {
+    content: "☰";
+    margin-right: 8px;
+}
 
-    /*Headerin asettelu*/
+/*VALIKON SISÄLTÖ*/
+
+.mobile-menu nav {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #FCF9F8;
+    padding: 15px;
+    min-width: 210px;
+    border-radius: 6px;
+    z-index: 10;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-menu nav a {
+    color: #543E33;
+    font-size: 1.2rem;
+    padding: 10px;
+    margin: 0;
+    text-decoration: none;
+}
+
+.mobile-menu nav a:hover,
+.mobile-menu nav a:focus-visible {
+    color: #231F20;
+    text-decoration: underline;
+}
+
+.mobile-menu[open] summary::before {
+    content: "✕";
+}
+
+/*MOBIILINÄKYMÄ*/
+
+@media (max-width: 600px) {
+
     header {
         grid-template-columns: 1fr auto;
-        position: relative;
     }
 
     .site-title {
         grid-column: 1;
         justify-self: start;
-        font-size: 32px;
+        font-size: 2rem;
     }
 
-    /*Hampurilaisvalikko*/
     .mobile-menu {
-        display: block;
         grid-column: 2;
-        position: relative;
-    }
-
-    .mobile-menu summary {
-        cursor: pointer;
-        list-style: none;
-        color: #F6F3EC;
-        font-size: 1.2rem;
-    }
-
-    /*Piilotetaan selaimen oletusmerkki*/
-    .mobile-menu summary::-webkit-details-marker {
-        display: none;
-    }
-
-    /*Hampurilaiskuvake*/
-    .mobile-menu summary::before {
-        content: "☰";
-        margin-right: 8px;
-    }
-
-    /*Mobiilivalikon sisältö*/
-    .mobile-menu nav {
-        position: absolute;
-        top: calc(100% + 15px);
-        right: 0;
-        display: flex;
-        flex-direction: column;
-        background-color: #F6F3EC;
-        padding: 15px;
-        min-width: 210px;
-        border-radius: 6px;
-        z-index: 10;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    .mobile-menu nav a {
-        color: #36302A;
-        font-size: 1rem;
-        padding: 10px;
-        margin: 0;
-        text-decoration: none;
-    }
-
-    .mobile-menu nav a:hover,
-    .mobile-menu nav a:focus-visible {
-        color: #574C3F;
-        text-decoration: underline;
-    }
-
-    /*Kuvake valikon ollessa auki */
-    .mobile-menu[open] summary::before {
-        content: "✕";
     }
 }
 
@@ -319,7 +305,7 @@ nav a.active {
 /*FOOTER*/
 
 footer {
-    background-color: #B9A590;
+    background-color: #E3D0C3;
     font-size: 20px;
     display: flex;
     justify-content: center;
@@ -378,13 +364,11 @@ footer {
     }
 
     .hero-text {
-        bottom: 8%;
-        left: 15px;
-        right: 15px;
+        bottom: 10%;
+        left: 10px;
         top: auto;
         transform: none;
         font-size: clamp(2rem, 8vw, 2.8rem);
-        text-align: center;
     }
 }
 
@@ -394,7 +378,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #B9A590;
+    background-color: #E3D0C3;
     min-height: 20vh;
     height: auto;
     padding: 20px 15px;
@@ -405,8 +389,8 @@ footer {
 /*TOP5 SUOSIKIT*/
 
 .top5 {
-    background-color: #F6F3EC;
-    color: #574C3F;
+    background-color: #FCF9F8;
+    color: #543E33;
     padding: 4rem 1.5rem;
 }
 
@@ -420,7 +404,7 @@ footer {
 }
 
 .top5esittely p {
-    color: #36302A;
+    color: #543E33;
     margin: 10px 5px 30px;
     font-size: 1.3rem;
 }
@@ -433,26 +417,20 @@ footer {
 }
 
 .top5linkit p {
-    color: #36302A;
+    color: #543E33;
 }
 
 .top5 a {
     text-decoration: none;
-    color: #5a4f42;
+    color: #543E33;
 }
 
-.top5 a:hover {
-    color: #B9A590;
-}
 
-.top5 a:hover h3 {
-    text-decoration: underline;
-}
 
 .top5linkkiblokki {
     display: block;
     text-decoration: none;
-    border-top: 1px solid #B9A590;
+    border-top: 1px solid #E3D0C3;
     padding: 10px 0 10px;
 }
 
@@ -474,10 +452,19 @@ footer {
     margin: 0 0 5px;
 }
 
+/*Hover*/
 .top5linkkiblokki:hover {
-    background-color: #f0eae0;
+    background-color: #e3d0c367;
+}
+.top5 a:hover {
+    color: #231F20;
 }
 
+.top5 a:hover h3 {
+    text-decoration: underline;
+}
+
+/*Mobiili*/
 @media (max-width: 650px) {
     .top5linkit {
         grid-template-columns: 1fr;
@@ -499,11 +486,17 @@ footer {
 
 .section-otsikko {
     font-size: 2.5rem;
-    color: #F6F3EC;
+    color: .top5 a:hover {
+            color: #231F20;
+        }
+    
+        .top5 a:hover h3 {
+            text-decoration: underline;
+        };
 }
 
 .tulossapian-header p {
-    color: #574C3F;
+    color: #543E33;
     line-height: 1.7;
     margin: 0 10px;
 }
@@ -518,8 +511,8 @@ footer {
 
 /* Yksittäinen kortti */
 .tulossa-card {
-    background: #F6F3EC;
-    border: 1px solid #F6F3EC;
+    background: #FCF9F8;
+    border: 1px solid #FCF9F8;
     border-radius: 12px;
     overflow: hidden;
 }
@@ -532,7 +525,7 @@ footer {
 .tulossa-video {
     position: relative;
     aspect-ratio: 16 / 9;
-    background: #F6F3EC;
+    background: #FCF9F8;
     overflow: hidden;
 }
 
@@ -548,8 +541,8 @@ footer {
     position: absolute;
     top: 1rem;
     left: 1rem;
-    background: #F6F3EC;
-    color: #574C3F;
+    background: #FCF9F8;
+    color: ;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     padding: 0.5rem 0.8rem;
@@ -577,18 +570,18 @@ footer {
 /*UKK SIIVOUSINKIT*/
 
 .vinkkiosio {
-    background-color: #B9A590;
+    background-color: #E3D0C3;
     padding: 4rem 1.5rem;
 }
 
 .vinkkicontainer {
-    color: #574C3F;
+    color:#543E33;
     width: 100%;
     box-sizing: border-box;
 }
 
 .vinkkiotsikko {
-    color: #F6F3EC;
+    color: #543E33;
     font-size: 2.3rem;
     text-align: center;
     margin: 0 0 30px;
@@ -604,13 +597,13 @@ footer {
 
 /*korttiasetukset*/
 .cards {
-    background-color: #F6F3EC;
+    background-color: #FCF9F8;
     color: #36302A;
     font-size: 18px;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border: 1px solid #F6F3EC;
+    border: 1px solid #FCF9F8;
     border-radius: 15px;
     overflow: hidden;
 }
@@ -630,7 +623,7 @@ footer {
 }
 
 .cards h3 {
-    color:#5a4f42;
+    color:#543E33;
     font-size: 1.4rem;
     line-height: 1.1;
 }
@@ -648,7 +641,7 @@ footer {
 .cards summary::after {
     content: "Lue lisää";
     display: block;
-    color: #574C3F;
+    color: #543E33;
     font-size: 1.2rem;
     margin-top: 8px;
 }
@@ -683,7 +676,7 @@ footer {
     color: #574C3F;
     grid-template-columns: 1fr;
     padding: 1px 8px;
-    border-left: 2px solid #B9A590;
+    border-left: 2px solid #E3D0C3;
     line-height: 1.6;
     font-style: italic;
 }
@@ -706,7 +699,6 @@ footer {
         gap: 32px;
     }
 }
-
 
 /*--------------------KEITTIÖ & KYLPPÄRI--------------------*/
 
