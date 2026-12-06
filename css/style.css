@@ -644,6 +644,7 @@ footer {
     color:#543E33;
     font-size: 1.4rem;
     line-height: 1.1;
+    margin-bottom: 12px;
 }
 
 /*korttien summaryn ja lue-lisää-osion asetukset*/
@@ -668,8 +669,8 @@ footer {
     content: "Piilota";
 }
 
-.cards summary p {
-    margin: 8px 0;
+.cards summary span {
+    margin: 8px 0 0 0;
     line-height: 1.6;
 }
 
