@@ -38,7 +38,7 @@ body {
     font-family: "Pontano sans", sans-serif;
     font-optical-sizing: auto;
     font-size: 20px;
-    font-weight: lighter;
+    font-weight: 300;
     font-style: normal;
     line-height: 1.2;
 }
@@ -302,13 +302,14 @@ nav a.active {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 400px;
+    width: min(100%, 380px);
     text-decoration: none;
 }
 
 .tuotekortti img {
-    width: 380px;
-    height: 380px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
     object-fit: cover;
     border-radius: 50%;
 }
@@ -337,7 +338,6 @@ footer {
     justify-content: center;
     align-items: center;
     padding: 5px;
-
 }
 
 /******************** TÄSTÄ ALKAA SIVUKOHTAISET ASETUKSET ********************/
@@ -451,8 +451,6 @@ footer {
     color: #543E33;
 }
 
-
-
 .top5linkkiblokki {
     display: block;
     text-decoration: none;
@@ -462,7 +460,6 @@ footer {
 
 .top5tuote {
     padding: 20px 10px;
-    box-sizing: border-box;
 }
 
 .top5tuoteinfo {
@@ -514,15 +511,6 @@ footer {
 .section-otsikko {
     font-size: 2.5rem;
     color: #543E33;
-}
-
-/*TOP 5 -LINKKIEN HOVER*/
-.top5 a:hover {
-    color: #231F20;
-}
-
-.top5 a:hover h3 {
-    text-decoration: underline;
 }
 
 /*TULOSSA PIAN -OSION TEKSTI*/
@@ -704,7 +692,6 @@ footer {
 .lisavinkit {
     margin-top: 10px;
     color: #74594E;
-    grid-template-columns: 1fr;
     padding: 1px 8px;
     border-left: 2px solid #E3D0C3;
     line-height: 1.6;
@@ -760,7 +747,7 @@ footer {
     padding: 24px;
     border-radius: 4px;
     min-width: 0;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
 }
 
 .vinkki-kortti h3 {
@@ -956,7 +943,7 @@ input:not([type="radio"], [type="checkbox"]), select, textarea {
     width: 100%;
     padding: 2px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 16px;
     box-sizing: border-box;
     border: 1px solid #74594eb2;
     border-radius: 6px;
