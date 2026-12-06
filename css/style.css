@@ -32,7 +32,7 @@ html, body {
 
 body {
     background-color: #E3D0C3;
-    color: #36302A;
+    color: #543E33;
     display: flex;
     flex-direction: column;
     font-family: "Pontano sans", sans-serif;
@@ -93,11 +93,6 @@ header {
 
 /*NAVIGAATIO*/
 
-.navi-left,
-.navi-right {
-    display: none;
-}
-
 nav a {
     text-decoration: none;
     color: #543E33;
@@ -139,6 +134,7 @@ nav a.active {
     position: relative;
     justify-self: end;
     grid-column: 3;
+    margin-right: 25px;
 }
 
 .mobile-menu summary {
@@ -211,8 +207,6 @@ nav a.active {
 }
 
 /*INTRO*/
-/*Introa käytetään useammalla sivulla*/
-
 .intro {
     display: flex;
     min-height: 500px;
@@ -248,20 +242,52 @@ nav a.active {
 
 .intro-image img {
     width: 80%;
-    height: 80%;
+    max-width: 600px;
+    height: auto;
     object-fit: cover;
-    
+}
+
+/*MOBIILI-TABLETTINÄKYMÄ*/
+@media (max-width: 900px) {
+    .intro {
+        flex-direction: column;
+        min-height: auto;
+        gap: 0;
+    }
+
+    .intro-image {
+        order: -1;
+        padding: 0 20px;
+    }
+
+    .intro-image img {
+        width: 100%;
+        max-width: none;
+    }
+
+    .intro-text {
+        padding: 30px 25px 40px;
+    }
+
+    .intro-text h1 {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+        margin-bottom: 20px;
+    }
+
+    .intro-text p {
+        font-size: 1.1rem;
+    }
 }
 
 /*TUOTEKORTIT*/
 .tuotteet {
-    background-color: #F6F3EC;
+    background-color: #FCF9F8;
     padding: 70px 50px;
     text-align: center;
 }
 
 .tuotteet h2 {
-    color:#36302A
+    color:#543E33;
 }
 
 .tuotekortit {
@@ -292,12 +318,12 @@ nav a.active {
     font-size: 1.3rem;
     font-weight: 600;
     text-decoration: none;
-    color: #574C3F;
+    color: #543E33;
 
 }
 
 .tuotekortti:hover p {
-    color:#B9A590;
+    color:#74594eb2;
     font-weight: 700;
 }
 
@@ -484,23 +510,27 @@ footer {
     margin-bottom: 2.5rem;
 }
 
+/*SECTION-OTSIKKO*/
 .section-otsikko {
     font-size: 2.5rem;
-    color: .top5 a:hover {
-            color: #231F20;
-        }
-    
-        .top5 a:hover h3 {
-            text-decoration: underline;
-        };
+    color: #543E33;
 }
 
+/*TOP 5 -LINKKIEN HOVER*/
+.top5 a:hover {
+    color: #231F20;
+}
+
+.top5 a:hover h3 {
+    text-decoration: underline;
+}
+
+/*TULOSSA PIAN -OSION TEKSTI*/
 .tulossapian-header p {
     color: #543E33;
     line-height: 1.7;
     margin: 0 10px;
 }
-
 /* Kortit */
 .tulossapian-grid {
     display: grid;
@@ -542,7 +572,7 @@ footer {
     top: 1rem;
     left: 1rem;
     background: #FCF9F8;
-    color: ;
+    color: #543E33;
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     padding: 0.5rem 0.8rem;
@@ -673,7 +703,7 @@ footer {
 
 .lisavinkit {
     margin-top: 10px;
-    color: #574C3F;
+    color: #74594E;
     grid-template-columns: 1fr;
     padding: 1px 8px;
     border-left: 2px solid #E3D0C3;
@@ -703,20 +733,20 @@ footer {
 /*--------------------KEITTIÖ & KYLPPÄRI--------------------*/
 
 /*VINKIT*/
-/*vinkit toistaiseksi samoilla asetuksilla, jos haluaa huonekohtaisiksi, tulee muuttaa myös luokkien nimet!*/
 .huone-vinkit {
     margin: 0 50px 30px 50px;
 }
 
 .huone-vinkit h2 {
-    margin: 30px 0px;
+    margin: 30px 0;
 }
 
 .huone-vinkit h3 {
-    margin: 10px 0px;
+    margin: 10px 0;
     font-weight: bold;
 }
 
+/*VINKKIEN GRID*/
 .vinkit-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -725,17 +755,17 @@ footer {
 }
 
 .vinkki-kortti {
-    background-color: #574C3F;
-    color: #F6F3EC;
+    background-color: #FCF9F8;
+    color: #543E33;
     padding: 24px;
     border-radius: 4px;
     min-width: 0;
+    font-size: 1.1rem;
 }
 
-
 .vinkki-kortti h3 {
-    color: #B9A590;
-    font-size: 1.4rem;
+    color: #543E33;
+    font-size: 1.5rem;
     line-height: 1.3;
     margin-top: 0;
 }
@@ -743,6 +773,7 @@ footer {
 .vinkki-kortti p {
     line-height: 1.7;
     margin-bottom: 0;
+    font-size: 1.2rem;
 }
 
 .vinkki-kuva {
@@ -759,13 +790,33 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
-/* Mobiili */
+/*TABLETTINÄKYMÄ*/
+@media (max-width: 900px) {
+    .vinkit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vinkki-kuva {
+        display: none;
+    }
+
+    .huone-vinkit {
+        margin: 0 30px 30px;
+    }
+}
+
+/*MOBIILINÄKYMÄ*/
 @media (max-width: 650px) {
     .vinkit-grid {
         grid-template-columns: 1fr;
         gap: 16px;
+    }
+
+    .huone-vinkit {
+        margin: 0 20px 30px;
     }
 }
 
@@ -791,8 +842,8 @@ footer {
 
 .gallery-item {
     margin: 0;
-    background-color: #F6F3EC;
-    border: 1px solid #e5e5e5;
+    background-color: #FCF9F8;
+    border: 1px solid #FCF9F8;
     border-radius: 10px;
     overflow: hidden;
     display: flex;
@@ -815,7 +866,6 @@ footer {
 .gallery-item figcaption {
     padding: 1.2rem;
     line-height: 1.6;
-    font-size: 0.95rem;
     flex-grow: 1;
 }
 
@@ -856,10 +906,10 @@ footer {
 }
 
 form {
-    background-color: #F6F3EC;
+    background-color: #FCF9F8;
     margin-top: 1px;
     padding: 22px;
-    border: 1px solid #e5e5e5;
+    border: 1px solid #FCF9F8;
     border-radius: 10px;
     font-family: "Pontano sans", sans-serif;
     margin: 0;
@@ -871,7 +921,7 @@ form label {
 }
 
 fieldset {
-    border: 1px solid #36302A;
+    border: 1px solid #231F20;
     border-radius: 8px;
     padding: 18px;
     margin-bottom: 10px;
@@ -908,7 +958,7 @@ input:not([type="radio"], [type="checkbox"]), select, textarea {
     font-family: inherit;
     font-size: 14px;
     box-sizing: border-box;
-    border: 1px solid #8A8178;
+    border: 1px solid #74594eb2;
     border-radius: 6px;
 }
 
@@ -933,25 +983,27 @@ input:user-invalid, select:user-invalid, textarea:user-invalid {
 
 button {
     padding: 6px 12px;
-    background-color: #5a4f42 ;
-    color: #F6F3EC;
+    background-color: #543E33;
+    color: #FCF9F8;
     border: 0;
     border-radius: 5px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #36302A;
+    background-color: #231F20;
+    color: #FCF9F8;
+    border: 1px solid #231F20;
 }
 
 .tyhjenna{
-    background-color: #F6F3EC;
-    border: 1px solid #36302A;
-    color: #36302A;
+    background-color: #FCF9F8;
+    border: 1px solid #543E33;
+    color: #543E33;
 }
 
 .tyhjenna:hover {
-    background-color:#36302A;
+    background-color:#231F20;
     color: #F6F3EC;
 }
 
@@ -981,7 +1033,7 @@ button:hover {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    background-color: #F6F3EC;
+    background-color: #FCF9F8;
     margin-top: 10px;
     border-radius: 10px;
     overflow: hidden;
@@ -992,12 +1044,12 @@ button:hover {
     padding: 12px;
     text-align: left;
     border: none;
-    border-bottom: 1px solid #D8D0C5;
+    border-bottom: 1px solid #543e3336;
 }
 
 .hinnasto th {
-    background-color: #5a4f42;
-    color: #F6F3EC;
+    background-color: #543E33;
+    color: #FCF9F8;
     font-family: "Tenor Sans", sans-serif;
     font-size: 18px;
 }
