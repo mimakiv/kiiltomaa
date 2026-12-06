@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sivusto antaa siivousvinkkejä kotitalouksile">
+    <meta name="description" content="Sivusto antaa siivousvinkkejä kotitalouksile.">
     <title>Kiiltomaa</title>
     <link rel="icon" type="image/svg+xml" href="media/logobeigetausta/icon.svg">
     <link rel="stylesheet" href="css/style.css">
@@ -40,13 +40,29 @@
          <nav class="navi-right">
             <a href="yhteydenotto.html">Ota yhteyttä</a>
          </nav>
+
+         <!--MOBIILIN hampurilaisvalikko-->
+         <details class="mobile-menu">
+            <summary>Valikko</summary>
+            <nav>
+                <a href="keittio.html">Keittiö</a>
+            <a href="kylppari.html">Kylppäri & WC</a>
+            <a href="makuuhuone.html">Makuuhuone</a>
+            <a href="olohuone.html">Olohuone</a>
+            <a href="tarvikkeet.html">Tarvikkeet</a>
+            <a href="yhteydenotto.html">Ota yhteyttä</a>
+            </nav>
+         </details>
     </header>
 
     <!--PÄÄSISÄLTÖ-->
     <main>
         <!--HERO-->
         <section class="hero">
+            <picture>
+            <source media="(max-width: 600px)" srcset="media/heromobile_webp_1280x1920.webp">
             <img src="media/herosiistikoti_webp_1920x1280.webp" alt="" width="1920" height="1280" class="hero-image">
+</picture>
             <h1 class="hero-text">Tervetuloa siivoamaan!</h1>
         </section>
 
